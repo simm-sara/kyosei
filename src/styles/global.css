@@ -797,6 +797,23 @@ mark.pendente {
 .rodape__afiliado span { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cinza-claro); }
 .rodape__afiliado .logo-cf { height: 30px; color: #fff; }
 
+/* ---------- Assinatura técnica (home, após a estrutura da aula) ---------- */
+.assinatura {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 18px clamp(20px, 3vw, 36px); align-items: center;
+  padding: clamp(20px, 2.6vw, 28px); border-radius: var(--raio-foto); background: var(--papel-2);
+}
+.assinatura__rostos { display: flex; }
+.assinatura__rostos .foto { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--papel-2); }
+.assinatura__rostos .foto + .foto { margin-left: -18px; }
+.assinatura__titulo { font-weight: 800; font-stretch: 108%; font-size: 1.12rem; margin: 0 0 4px; }
+.assinatura__texto p:last-child { margin: 0; color: var(--cinza); max-width: 62ch; }
+.assinatura__links { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+@media (max-width: 860px) {
+  .assinatura { grid-template-columns: auto 1fr; }
+  .assinatura__links { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 10px 24px; }
+}
+@media (max-width: 480px) { .assinatura { grid-template-columns: 1fr; } }
+
 /* ---------- Entrada suave dos blocos ao rolar ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
