@@ -2,7 +2,7 @@
 import Logo from "./Logo.astro";
 import Pendente from "./Pendente.astro";
 import LogoCrossFit from "./LogoCrossFit.astro";
-import { site, enderecoCompleto, instagramUrl, whatsappUrl, comunidadeUrl, agendarUrl, url } from "../lib/site";
+import { site, enderecoCompleto, instagramUrl, whatsappUrl, agendarUrl, url } from "../lib/site";
 const ano = new Date().getFullYear();
 ---
 <footer class="rodape">
@@ -37,7 +37,6 @@ const ano = new Date().getFullYear();
         <li><a href={url("/armario")}>Armário</a></li>
         <li><a href={url("/faq")}>Perguntas frequentes</a></li>
         <li><a href={agendarUrl} target="_blank" rel="noopener" data-evento="agendar">Agendar aula</a></li>
-        <li><a href={comunidadeUrl} target="_blank" rel="noopener" data-evento="comunidade">Comunidade no WhatsApp</a></li>
         <li><a href={instagramUrl} target="_blank" rel="noopener" data-evento="instagram">Instagram @{site.instagram}</a></li>
       </ul>
     </div>

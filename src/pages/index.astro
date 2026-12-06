@@ -9,10 +9,11 @@ import Mapa from "../components/Mapa.astro";
 import FaixaCta from "../components/FaixaCta.astro";
 import IconeWhatsapp from "../components/IconeWhatsapp.astro";
 import Selo from "../components/Selo.astro";
+import EmBreve from "../components/EmBreve.astro";
 import LogoCrossFit from "../components/LogoCrossFit.astro";
 import Beneficios from "../components/Beneficios.astro";
 import planos from "../data/planos.json";
-import { site, agendarUrl, whatsappUrl, comunidadeUrl, enderecoCompleto, url } from "../lib/site";
+import { site, agendarUrl, whatsappUrl, instagramUrl, enderecoCompleto, url } from "../lib/site";
 import { eventosSeparados } from "../lib/eventos";
 
 const { proximos } = await eventosSeparados();
@@ -41,7 +42,7 @@ const partesAula = [
       <div class="heroi__texto">
         <p class="heroi__afiliado"><LogoCrossFit /> <span>Box afiliado · Cambuí, Campinas</span></p>
         <h1>Força, técnica e <em>gente junta.</em></h1>
-        <p class="chamada">Para quem quer começar, voltar a se mexer ou treinar com constância. Você não precisa ser atleta: o coach adapta tudo ao seu ritmo.</p>
+        <p class="chamada">Respeitamos suas capacidades atuais e trabalhamos para ampliá-las por meio de ensino, acompanhamento e treinamento individualizado dentro das aulas coletivas.</p>
         <div class="acoes">
           <Botao href={agendarUrl} evento="agendar">Agendar aula experimental</Botao>
           <Botao href="/horarios-e-planos" variante="fantasma" evento="precos">Horários e planos</Botao>
@@ -60,7 +61,7 @@ const partesAula = [
         <Selo class="heroi__selo heroi__selo--2" href="/horarios-e-planos" rotulo="Horários" sub="e planos" icone="relogio" evento="precos" giro={6} />
         <Selo class="heroi__selo heroi__selo--3" href="/eventos" rotulo="Eventos" sub="e clínicas" icone="lanterna" evento="eventos" giro={9} />
         <Selo class="heroi__selo heroi__selo--4" href="/horarios-e-planos#parcerias" rotulo="Parceiros" sub="Wellhub · Totalpass" icone="aperto" evento="parceiros" giro={-5} />
-        <Selo class="heroi__selo heroi__selo--5" href={comunidadeUrl} rotulo="Comunidade" sub="no WhatsApp" icone="conversa" evento="comunidade" giro={4} />
+        <Selo class="heroi__selo heroi__selo--5" href={whatsappUrl()} rotulo="WhatsApp" sub="fale com a gente" icone="conversa" evento="whatsapp" giro={4} />
 
         <a class="heroi__nota" href={site.links.googleAvaliacoes} target="_blank" rel="noopener" data-evento="avaliacoes">
           <span class="estrelas" aria-hidden="true">★★★★★</span>
@@ -80,13 +81,15 @@ const partesAula = [
       </div>
       <div class="colagem__texto">
         <p class="olho">Para quem é</p>
-        <h2>Você não precisa estar em forma para começar.</h2>
-        <p class="chamada">Muita gente começa no Kyosei sem nunca ter feito CrossFit. O treino é o mesmo para todo mundo, e o coach ajusta carga, repetições e movimentos para cada pessoa.</p>
+        <h2>O CrossFit é para todos.</h2>
+        <p class="chamada">Independentemente da sua idade, experiência ou condicionamento físico, você encontrará no Kyosei um ambiente de aprendizado, desafios e desenvolvimento contínuo, com acompanhamento profissional e respeito às suas individualidades.</p>
         <ul class="lista-check">
-          <li>Nunca treinou, ou está parado há um tempo</li>
-          <li>Quer mais disposição e menos dor no dia a dia</li>
-          <li>Prefere treinar acompanhado a treinar sozinho</li>
-          <li>Busca constância, não competição</li>
+          <li>Para quem deseja começar ou retomar uma rotina de atividade física.</li>
+          <li>Para quem busca saúde, longevidade e qualidade de vida.</li>
+          <li>Para quem busca evolução com segurança e acompanhamento profissional.</li>
+          <li>Para quem deseja estar em um ambiente que o desafie a desenvolver suas capacidades.</li>
+          <li>Para quem busca pertencer, e não apenas estar presente.</li>
+          <li>Para quem valoriza o crescimento individual e acredita na força do coletivo.</li>
         </ul>
         <div class="acoes">
           <Botao href={agendarUrl} evento="agendar">Agendar aula experimental</Botao>
@@ -118,7 +121,20 @@ const partesAula = [
           </li>
         ))}
       </ol>
-      <a class="link-seta" href={url("/metodologia")}>Entenda a metodologia</a>
+      <div class="assinatura">
+        <div class="assinatura__rostos" aria-hidden="true">
+          <Foto src="/fotos/coach-lucas-chiba.webp" alt="" proporcao="1 / 1" posicao="50% 22%" />
+          <Foto src="/fotos/coach-stella-mazotti.webp" alt="" proporcao="1 / 1" posicao="50% 24%" />
+        </div>
+        <div class="assinatura__texto">
+          <p class="assinatura__titulo">Cada aula tem a assinatura técnica de dois coaches.</p>
+          <p>A programação e as aulas do Kyosei são construídas em conjunto por Lucas Chiba e Stella Maz. Duas formações, dois olhares e um mesmo padrão de técnica e cuidado, em qualquer horário.</p>
+        </div>
+        <div class="assinatura__links">
+          <a class="link-seta" href={url("/coaches")}>Conheça os coaches</a>
+          <a class="link-seta" href={url("/metodologia")}>Entenda a metodologia</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -143,26 +159,27 @@ const partesAula = [
     <div class="miolo">
       <div class="cabeca-secao">
         <div>
-          <p class="olho">Sua primeira aula <Pendente nota="validar o processo com o box" /></p>
-          <h2>Três passos até o primeiro treino.</h2>
+          <p class="olho">Antes de cada aula</p>
+          <h2>Três passos antes de treinar.</h2>
         </div>
-        <a class="link-seta" href={url("/primeira-aula")}>Passo a passo completo</a>
+        <a class="link-seta" href={url("/primeira-aula")}>Nunca treinou? Veja a primeira aula</a>
       </div>
       <ol class="trajeto">
         <li>
           <h3>Agende</h3>
-          <p>Escolha um horário e reserve pelo app do box ou pelo WhatsApp. Treina pelo Wellhub ou Totalpass? Avise na reserva.</p>
+          <p>Escolha o horário e reserve sua vaga pelo app Tecnofit. Treina pelo Wellhub ou Totalpass? Faça também o check-in no app do seu plano.</p>
         </li>
         <li>
           <h3>Chegue 10 minutos antes</h3>
-          <p>Venha com roupa confortável, tênis e garrafa de água. O coach vai perguntar sobre seu histórico e lesões.</p>
+          <p>Venha com roupa confortável, tênis e garrafa de água. Se estiver com alguma dor ou lesão, avise o coach antes de começar.</p>
         </li>
         <li>
           <h3>Treine no seu ritmo</h3>
-          <p>Você faz a aula com a turma, com o treino adaptado para você. No fim, a gente tira dúvidas e mostra os planos.</p>
+          <p>Você treina com a turma, com carga, repetições e movimentos adaptados ao seu momento, sempre com o coach por perto.</p>
         </li>
       </ol>
-      <div class="acoes"><Botao href={agendarUrl} evento="agendar">Agendar aula experimental</Botao></div>
+      <div class="acoes"><Botao href={agendarUrl} evento="agendar">Agendar no app Tecnofit</Botao></div>
+      <p class="nota-agenda">Ficou com alguma dúvida para agendar? <a href={whatsappUrl("Olá! Tenho uma dúvida sobre o agendamento das aulas.")} target="_blank" rel="noopener" data-evento="whatsapp">Mande uma mensagem no WhatsApp</a>.</p>
     </div>
   </section>
 
@@ -171,18 +188,18 @@ const partesAula = [
     <div class="miolo coaches-home">
       <div class="coaches-home__texto">
         <p class="olho">Coaches</p>
-        <h2>Uma dupla na programação e na aula.</h2>
-        <p class="chamada" style="margin-top:20px">Lucas Chiba, head coach e sócio, monta a programação do box. Stella Mazotti é parceira dele nas programações: planeja cada aula em cima do que o Lucas monta e conduz metade das aulas da semana.</p>
+        <h2>Quem cuida do seu treino.</h2>
+        <p class="chamada" style="margin-top:20px">Lucas Chiba e Stella Maz conduzem as aulas do Kyosei, corrigindo o movimento, ajustando carga e repetições e acompanhando a evolução de cada aluno.</p>
         <p class="coaches-home__nota">Os dois são certificados CrossFit e acompanham a turma de perto, com técnica e cuidado.</p>
         <a class="link-seta" href={url("/coaches")}>Conheça os coaches</a>
       </div>
       <a class="retrato retrato--1" href={url("/coaches#lucas-chiba")}>
-        <Foto src="/fotos/coach-lucas-chiba.webp" alt="Lucas Chiba, sócio e head coach do CrossFit Kyosei" proporcao="4 / 5" posicao="50% 25%" />
-        <span class="retrato__nome"><strong>Lucas Chiba</strong> Head coach e sócio · CF-L3 · Monta a programação</span>
+        <Foto src="/fotos/coach-lucas-chiba.webp" alt="Lucas Chiba, sócio e head coach do CrossFit Kyosei" proporcao="4 / 5" posicao="50% 62%" />
+        <span class="retrato__nome"><strong>Lucas Chiba</strong> Head coach e sócio · CrossFit Level 3</span>
       </a>
       <a class="retrato retrato--2" href={url("/coaches#stella-mazotti")}>
-        <Foto src="/fotos/coach-stella-mazotti.webp" alt="Stella Mazotti Magalhães, coach do CrossFit Kyosei" proporcao="4 / 5" posicao="50% 20%" />
-        <span class="retrato__nome"><strong>Stella Mazotti</strong> Coach · CF-L1 · Planeja as aulas</span>
+        <Foto src="/fotos/coach-stella-mazotti.webp" alt="Stella Maz, coach do CrossFit Kyosei" proporcao="4 / 5" posicao="50% 62%" />
+        <span class="retrato__nome"><strong>Stella Maz</strong> Coach · CrossFit Level 1</span>
       </a>
     </div>
   </section>
@@ -192,22 +209,20 @@ const partesAula = [
     <div class="miolo">
       <div class="cabeca-secao">
         <div>
-          <p class="olho">Planos <Pendente nota="aguardando tabela de preços" /></p>
+          <p class="olho">Planos</p>
           <h2>Escolha como treinar.</h2>
         </div>
-        <a class="link-seta" href={url("/horarios-e-planos#planos")} data-evento="precos">Ver valores</a>
+        <a class="link-seta" href={url("/horarios-e-planos#planos")} data-evento="precos">Ver planos</a>
       </div>
       <ul class="lista-planos">
-        {planos.planos.map((p) => (
-          <li>
-            <a href={url("/horarios-e-planos#planos")} data-evento="precos">
-              <span class="lista-planos__nome">{p.nome}</span>
-              <span class="lista-planos__estrela" aria-hidden="true">✶</span>
-              <span class="lista-planos__detalhe">{p.detalhe}</span>
-              <span class="lista-planos__preco">{p.preco ? `${p.preco}${p.periodo}` : "Consulte"}</span>
-            </a>
-          </li>
-        ))}
+        <li>
+          <a href={whatsappUrl("Olá! Quero conhecer os planos e valores do CrossFit Kyosei.")} target="_blank" rel="noopener" data-evento="plano">
+            <span class="lista-planos__nome">Planos do box</span>
+            <span class="lista-planos__estrela" aria-hidden="true">✶</span>
+            <span class="lista-planos__detalhe">Planos para diferentes frequências e objetivos</span>
+            <span class="lista-planos__preco">Valores no WhatsApp</span>
+          </a>
+        </li>
         <li>
           <a href={url("/horarios-e-planos#parcerias")} data-evento="parceiros">
             <span class="lista-planos__nome">Wellhub · Totalpass</span>
@@ -221,7 +236,8 @@ const partesAula = [
       <div class="beneficios-home">
         <div>
           <p class="olho">Benefícios da matrícula</p>
-          <h3>Quem é aluno também ganha desconto em parceiros.</h3>
+          <EmBreve />
+          <h3>Quem é aluno conta com parcerias exclusivas.</h3>
           <a class="link-seta" href={url("/horarios-e-planos#beneficios")}>Ver benefícios</a>
         </div>
         <Beneficios compacto />
@@ -237,7 +253,7 @@ const partesAula = [
           <p class="olho">Comunidade</p>
           <h2>A turma é o que faz você voltar.</h2>
         </div>
-        <p class="cabeca-secao__nota">Na comunidade do WhatsApp tem grupo de anúncios, de fotos e de conversa geral. É lá que os eventos saem primeiro.</p>
+        <p class="cabeca-secao__nota">Treinar no Kyosei é fazer parte de uma turma: gente que se incentiva na aula e se encontra fora dela também.</p>
       </div>
       <div class="mosaico">
         <Foto class="mosaico__a" src="/fotos/turma-completa.webp" alt="Turma do Kyosei reunida no box, sorrindo para a foto" proporcao="auto" posicao="50% 60%" />
@@ -248,24 +264,27 @@ const partesAula = [
       <div class="comunidade-rodape">
         <div class="agenda-curta">
           <div class="agenda-curta__topo">
-            <h3>Na agenda</h3>
-            <a class="link-seta" href={url("/eventos")} data-evento="eventos">Todos os eventos</a>
+            <h3>Eventos e clínicas</h3>
+            <a class="link-seta" href={url("/eventos")} data-evento="eventos">Ver agenda</a>
           </div>
           {destaques.length ? (
             <ul class="agenda-lista">{destaques.map((e) => <li><CartaoEvento evento={e} compacto /></li>)}</ul>
           ) : (
-            <p class="agenda-vazia">Nenhum evento marcado agora. Os anúncios saem primeiro na comunidade.</p>
+            <div class="agenda-vazia">
+              <EmBreve />
+              <p>O calendário de eventos, clínicas e aulões do box chega em breve. Enquanto isso, acompanhe as novidades no <a href={instagramUrl} target="_blank" rel="noopener" data-evento="instagram">Instagram @{site.instagram}</a>.</p>
+            </div>
           )}
         </div>
         <div class="comunidade-cta">
-          <h3>Comunidade no WhatsApp</h3>
-          <p>Três grupos para quem treina ou quer conhecer a turma antes:</p>
+          <h3>Comunidade dos alunos</h3>
+          <p>Quem treina no Kyosei entra na nossa comunidade no WhatsApp:</p>
           <ul class="grupos">
             <li><strong>Anúncios</strong> eventos e avisos</li>
             <li><strong>Fotos</strong> registros das aulas</li>
             <li><strong>Geral</strong> a conversa da turma</li>
           </ul>
-          <Botao href={comunidadeUrl} variante="whatsapp" evento="comunidade"><IconeWhatsapp /> Entrar na comunidade</Botao>
+          <p class="comunidade-cta__nota">O convite chega depois que você começa a treinar com a gente.</p>
         </div>
       </div>
     </div>

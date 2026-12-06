@@ -5,6 +5,7 @@ import Botao from "../components/Botao.astro";
 import Foto from "../components/Foto.astro";
 import IconeWhatsapp from "../components/IconeWhatsapp.astro";
 import armario from "../data/armario.json";
+import EmBreve from "../components/EmBreve.astro";
 import { site, whatsappUrl } from "../lib/site";
 
 type Peca = { nome: string; foto?: string; descricao?: string; preco?: string };
@@ -51,7 +52,11 @@ const exemplos = site.rascunho && pecas.length === 0 ? ["Camiseta", "Regata", "M
         </div>
       )}
       {pecas.length === 0 && !site.rascunho && (
-        <div class="vazio"><p>As fotos das peças chegam em breve. Enquanto isso, passe no box ou chame no WhatsApp.</p></div>
+        <div class="em-breve-bloco">
+          <EmBreve />
+          <h3>O Armário online chega em breve</h3>
+          <p>Em breve, as peças do Kyosei com fotos e valores vão estar aqui. Enquanto isso, sempre tem peças disponíveis no box: consulte pelo WhatsApp e retire lá.</p>
+        </div>
       )}
       <p style="margin-top:32px;color:var(--cinza)">O Armário é só um mostruário: não vendemos online. A disponibilidade de tamanhos muda; confirme antes de passar.</p>
     </div>

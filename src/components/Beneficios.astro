@@ -1,11 +1,12 @@
 ---
-// Benefícios da matrícula: parceiros com desconto. Dados em src/data/beneficios.json.
-import Pendente from "./Pendente.astro";
+// Benefícios da matrícula: parcerias com desconto. Dados em src/data/beneficios.json.
+import EmBreve from "./EmBreve.astro";
 import beneficios from "../data/beneficios.json";
 interface Props { compacto?: boolean }
 const { compacto = false } = Astro.props;
 ---
 <div class={`beneficios ${compacto ? "beneficios--compacto" : ""}`}>
+  {beneficios.emBreve && !compacto && <p class="beneficios__aviso"><EmBreve /> Temos diversas parcerias para alunos, e em breve todas elas estarão aqui.</p>}
   <ul class="beneficios__lista">
     {beneficios.itens.map((b) => (
       <li class="beneficio">
@@ -15,7 +16,6 @@ const { compacto = false } = Astro.props;
           {b.desconto && <p class="beneficio__desconto">{b.desconto}</p>}
           {!compacto && <p>{b.texto}</p>}
           {b.link && <a class="link-seta" href={b.link} target="_blank" rel="noopener">Conhecer</a>}
-          {b.pendente && <Pendente nota="parceiro e desconto" />}
         </div>
       </li>
     ))}
