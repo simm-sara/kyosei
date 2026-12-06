@@ -9,10 +9,11 @@ import Mapa from "../components/Mapa.astro";
 import FaixaCta from "../components/FaixaCta.astro";
 import IconeWhatsapp from "../components/IconeWhatsapp.astro";
 import Selo from "../components/Selo.astro";
+import EmBreve from "../components/EmBreve.astro";
 import LogoCrossFit from "../components/LogoCrossFit.astro";
 import Beneficios from "../components/Beneficios.astro";
 import planos from "../data/planos.json";
-import { site, agendarUrl, whatsappUrl, comunidadeUrl, enderecoCompleto, url } from "../lib/site";
+import { site, agendarUrl, whatsappUrl, instagramUrl, enderecoCompleto, url } from "../lib/site";
 import { eventosSeparados } from "../lib/eventos";
 
 const { proximos } = await eventosSeparados();
@@ -60,7 +61,7 @@ const partesAula = [
         <Selo class="heroi__selo heroi__selo--2" href="/horarios-e-planos" rotulo="Horários" sub="e planos" icone="relogio" evento="precos" giro={6} />
         <Selo class="heroi__selo heroi__selo--3" href="/eventos" rotulo="Eventos" sub="e clínicas" icone="lanterna" evento="eventos" giro={9} />
         <Selo class="heroi__selo heroi__selo--4" href="/horarios-e-planos#parcerias" rotulo="Parceiros" sub="Wellhub · Totalpass" icone="aperto" evento="parceiros" giro={-5} />
-        <Selo class="heroi__selo heroi__selo--5" href={comunidadeUrl} rotulo="Comunidade" sub="no WhatsApp" icone="conversa" evento="comunidade" giro={4} />
+        <Selo class="heroi__selo heroi__selo--5" href={whatsappUrl()} rotulo="WhatsApp" sub="fale com a gente" icone="conversa" evento="whatsapp" giro={4} />
 
         <a class="heroi__nota" href={site.links.googleAvaliacoes} target="_blank" rel="noopener" data-evento="avaliacoes">
           <span class="estrelas" aria-hidden="true">★★★★★</span>
@@ -158,26 +159,27 @@ const partesAula = [
     <div class="miolo">
       <div class="cabeca-secao">
         <div>
-          <p class="olho">Sua primeira aula <Pendente nota="validar o processo com o box" /></p>
-          <h2>Três passos até o primeiro treino.</h2>
+          <p class="olho">Antes de cada aula</p>
+          <h2>Três passos antes de treinar.</h2>
         </div>
-        <a class="link-seta" href={url("/primeira-aula")}>Passo a passo completo</a>
+        <a class="link-seta" href={url("/primeira-aula")}>Nunca treinou? Veja a primeira aula</a>
       </div>
       <ol class="trajeto">
         <li>
           <h3>Agende</h3>
-          <p>Escolha um horário e reserve pelo app do box ou pelo WhatsApp. Treina pelo Wellhub ou Totalpass? Avise na reserva.</p>
+          <p>Escolha o horário e reserve sua vaga pelo app Tecnofit. Treina pelo Wellhub ou Totalpass? Faça também o check-in no app do seu plano.</p>
         </li>
         <li>
           <h3>Chegue 10 minutos antes</h3>
-          <p>Venha com roupa confortável, tênis e garrafa de água. O coach vai perguntar sobre seu histórico e lesões.</p>
+          <p>Venha com roupa confortável, tênis e garrafa de água. Se estiver com alguma dor ou lesão, avise o coach antes de começar.</p>
         </li>
         <li>
           <h3>Treine no seu ritmo</h3>
-          <p>Você faz a aula com a turma, com o treino adaptado para você. No fim, a gente tira dúvidas e mostra os planos.</p>
+          <p>Você treina com a turma, com carga, repetições e movimentos adaptados ao seu momento, sempre com o coach por perto.</p>
         </li>
       </ol>
-      <div class="acoes"><Botao href={agendarUrl} evento="agendar">Agendar aula experimental</Botao></div>
+      <div class="acoes"><Botao href={agendarUrl} evento="agendar">Agendar no app Tecnofit</Botao></div>
+      <p class="nota-agenda">Ficou com alguma dúvida para agendar? <a href={whatsappUrl("Olá! Tenho uma dúvida sobre o agendamento das aulas.")} target="_blank" rel="noopener" data-evento="whatsapp">Mande uma mensagem no WhatsApp</a>.</p>
     </div>
   </section>
 
@@ -207,22 +209,20 @@ const partesAula = [
     <div class="miolo">
       <div class="cabeca-secao">
         <div>
-          <p class="olho">Planos <Pendente nota="aguardando tabela de preços" /></p>
+          <p class="olho">Planos</p>
           <h2>Escolha como treinar.</h2>
         </div>
-        <a class="link-seta" href={url("/horarios-e-planos#planos")} data-evento="precos">Ver valores</a>
+        <a class="link-seta" href={url("/horarios-e-planos#planos")} data-evento="precos">Ver planos</a>
       </div>
       <ul class="lista-planos">
-        {planos.planos.map((p) => (
-          <li>
-            <a href={url("/horarios-e-planos#planos")} data-evento="precos">
-              <span class="lista-planos__nome">{p.nome}</span>
-              <span class="lista-planos__estrela" aria-hidden="true">✶</span>
-              <span class="lista-planos__detalhe">{p.detalhe}</span>
-              <span class="lista-planos__preco">{p.preco ? `${p.preco}${p.periodo}` : "Consulte"}</span>
-            </a>
-          </li>
-        ))}
+        <li>
+          <a href={whatsappUrl("Olá! Quero conhecer os planos e valores do CrossFit Kyosei.")} target="_blank" rel="noopener" data-evento="plano">
+            <span class="lista-planos__nome">Planos do box</span>
+            <span class="lista-planos__estrela" aria-hidden="true">✶</span>
+            <span class="lista-planos__detalhe">Planos para diferentes frequências e objetivos</span>
+            <span class="lista-planos__preco">Valores no WhatsApp</span>
+          </a>
+        </li>
         <li>
           <a href={url("/horarios-e-planos#parcerias")} data-evento="parceiros">
             <span class="lista-planos__nome">Wellhub · Totalpass</span>
@@ -236,7 +236,8 @@ const partesAula = [
       <div class="beneficios-home">
         <div>
           <p class="olho">Benefícios da matrícula</p>
-          <h3>Quem é aluno também ganha desconto em parceiros.</h3>
+          <EmBreve />
+          <h3>Quem é aluno conta com parcerias exclusivas.</h3>
           <a class="link-seta" href={url("/horarios-e-planos#beneficios")}>Ver benefícios</a>
         </div>
         <Beneficios compacto />
@@ -252,7 +253,7 @@ const partesAula = [
           <p class="olho">Comunidade</p>
           <h2>A turma é o que faz você voltar.</h2>
         </div>
-        <p class="cabeca-secao__nota">Na comunidade do WhatsApp tem grupo de anúncios, de fotos e de conversa geral. É lá que os eventos saem primeiro.</p>
+        <p class="cabeca-secao__nota">Treinar no Kyosei é fazer parte de uma turma: gente que se incentiva na aula e se encontra fora dela também.</p>
       </div>
       <div class="mosaico">
         <Foto class="mosaico__a" src="/fotos/turma-completa.webp" alt="Turma do Kyosei reunida no box, sorrindo para a foto" proporcao="auto" posicao="50% 60%" />
@@ -263,24 +264,27 @@ const partesAula = [
       <div class="comunidade-rodape">
         <div class="agenda-curta">
           <div class="agenda-curta__topo">
-            <h3>Na agenda</h3>
-            <a class="link-seta" href={url("/eventos")} data-evento="eventos">Todos os eventos</a>
+            <h3>Eventos e clínicas</h3>
+            <a class="link-seta" href={url("/eventos")} data-evento="eventos">Ver agenda</a>
           </div>
           {destaques.length ? (
             <ul class="agenda-lista">{destaques.map((e) => <li><CartaoEvento evento={e} compacto /></li>)}</ul>
           ) : (
-            <p class="agenda-vazia">Nenhum evento marcado agora. Os anúncios saem primeiro na comunidade.</p>
+            <div class="agenda-vazia">
+              <EmBreve />
+              <p>O calendário de eventos, clínicas e aulões do box chega em breve. Enquanto isso, acompanhe as novidades no <a href={instagramUrl} target="_blank" rel="noopener" data-evento="instagram">Instagram @{site.instagram}</a>.</p>
+            </div>
           )}
         </div>
         <div class="comunidade-cta">
-          <h3>Comunidade no WhatsApp</h3>
-          <p>Três grupos para quem treina ou quer conhecer a turma antes:</p>
+          <h3>Comunidade dos alunos</h3>
+          <p>Quem treina no Kyosei entra na nossa comunidade no WhatsApp:</p>
           <ul class="grupos">
             <li><strong>Anúncios</strong> eventos e avisos</li>
             <li><strong>Fotos</strong> registros das aulas</li>
             <li><strong>Geral</strong> a conversa da turma</li>
           </ul>
-          <Botao href={comunidadeUrl} variante="whatsapp" evento="comunidade"><IconeWhatsapp /> Entrar na comunidade</Botao>
+          <p class="comunidade-cta__nota">O convite chega depois que você começa a treinar com a gente.</p>
         </div>
       </div>
     </div>

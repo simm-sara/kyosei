@@ -1,0 +1,6 @@
+---
+// Etiqueta "Novidades em breve" (seções que ainda vão receber conteúdo).
+interface Props { texto?: string }
+const { texto = "Novidades em breve" } = Astro.props;
+---
+<span class="em-breve"><svg aria-hidden="true"><use href="#k-flor" /></svg>{texto}</span>

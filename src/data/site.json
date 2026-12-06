@@ -1,11 +1,9 @@
 {
-  "rascunho": true,
-  "_rascunho": "Com true, o site mostra as etiquetas amarelas 'A CONFIRMAR' e os eventos de exemplo, e pede ao Google para não indexar. Troque para false antes de publicar para o público.",
-
+  "rascunho": false,
+  "_rascunho": "Com true, o site mostra as etiquetas amarelas 'A CONFIRMAR' e os eventos de exemplo, e pede ao Google para não indexar. Versão final publicada com false.",
   "nome": "CrossFit Kyosei",
   "descricao": "Box afiliado CrossFit no Cambuí, em Campinas. Aulas para todos os níveis, com técnica, segurança e acompanhamento de perto dos coaches.",
   "inauguracao": "janeiro de 2026",
-
   "endereco": {
     "rua": "R. General Osório, 1839",
     "bairro": "Cambuí",
@@ -17,27 +15,40 @@
   "whatsapp": "5519978102332",
   "email": "crossfitkyosei@gmail.com",
   "instagram": "crossfitkyosei",
-
   "links": {
-    "agendamento": "",
-    "_agendamento": "[A CONFIRMAR] Cole aqui o link do app de agendamento (o mesmo do Linktree). Enquanto estiver vazio, o botão 'Agendar aula' abre o WhatsApp.",
-    "comunidadeWhatsapp": "",
-    "_comunidadeWhatsapp": "[A CONFIRMAR] Link de convite da comunidade do WhatsApp. Enquanto estiver vazio, o botão pede o convite pelo WhatsApp do box.",
+    "agendamento": "https://app.tecnofit.com.br/tfRedirect?u=6D77681D97EA",
+    "_agendamento": "Link do app Tecnofit para agendar aulas (o mesmo do Linktree do box).",
     "googleMaps": "https://www.google.com/maps/search/?api=1&query=CrossFit+Kyosei+R.+General+Os%C3%B3rio+1839+Campinas",
-    "googleAvaliacoes": "https://www.google.com/maps/search/?api=1&query=CrossFit+Kyosei+Campinas",
-    "_googleAvaliacoes": "[A CONFIRMAR] Trocar pelo link direto do perfil do Google (Google Business Profile > Compartilhar)."
+    "googleAvaliacoes": "https://www.google.com/maps/search/?api=1&query=CrossFit+Kyosei+Campinas"
   },
-
-  "avaliacaoGoogle": { "nota": "5,0", "total": 32, "atualizadoEm": "nov/2026" },
-
+  "avaliacaoGoogle": {
+    "nota": "5,0",
+    "total": 32,
+    "atualizadoEm": "nov/2026"
+  },
   "funcionamento": [
-    { "dias": "Segunda a sexta", "horas": "6h às 20h15", "schema": "Mo-Fr 06:00-20:15" },
-    { "dias": "Sábado", "horas": "9h às 12h", "schema": "Sa 09:00-12:00" },
-    { "dias": "Feriados", "horas": "Aulão às 9h30", "schema": "" },
-    { "dias": "Domingo", "horas": "Fechado", "schema": "" }
+    {
+      "dias": "Segunda a sexta",
+      "horas": "6h às 20h15",
+      "schema": "Mo-Fr 06:00-20:15"
+    },
+    {
+      "dias": "Sábado",
+      "horas": "9h às 12h",
+      "schema": "Sa 09:00-12:00"
+    },
+    {
+      "dias": "Feriados",
+      "horas": "Aulão às 9h30",
+      "schema": ""
+    },
+    {
+      "dias": "Domingo",
+      "horas": "Fechado",
+      "schema": ""
+    }
   ],
   "_funcionamento": "Confirmado pelo box: segunda a sexta das 6h às 20h15 (horário das aulas) e sábado até 12h (começa com o aulão das 9h).",
-
   "analytics": {
     "clarityId": "",
     "ga4Id": "",

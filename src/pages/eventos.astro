@@ -6,7 +6,8 @@ import CartaoEvento from "../components/CartaoEvento.astro";
 import IconeWhatsapp from "../components/IconeWhatsapp.astro";
 import FaixaCta from "../components/FaixaCta.astro";
 import { eventosSeparados } from "../lib/eventos";
-import { comunidadeUrl, site, enderecoCompleto } from "../lib/site";
+import { site, enderecoCompleto, instagramUrl } from "../lib/site";
+import EmBreve from "../components/EmBreve.astro";
 
 const { proximos, anteriores } = await eventosSeparados();
 
@@ -34,12 +35,8 @@ const schema = proximos
   <Topo
     olho="Agenda"
     titulo="Eventos e clínicas"
-    chamada="Clínicas, workshops, Open, aulões e confraternizações. Os anúncios saem primeiro na comunidade do WhatsApp."
-  >
-    <div class="acoes">
-      <Botao href={comunidadeUrl} variante="whatsapp" evento="comunidade"><IconeWhatsapp /> Entrar na comunidade</Botao>
-    </div>
-  </Topo>
+    chamada="Clínicas, workshops, Open, aulões e confraternizações do box."
+  />
 
   <section class="secao">
     <div class="miolo">
@@ -47,9 +44,11 @@ const schema = proximos
       {proximos.length ? (
         <div class="grade grade--2">{proximos.map((e) => <CartaoEvento evento={e} comTexto />)}</div>
       ) : (
-        <div class="vazio">
-          <p>Nenhum evento marcado agora. Entre na comunidade do WhatsApp para saber primeiro quando abrir o próximo.</p>
-          <Botao href={comunidadeUrl} variante="whatsapp" evento="comunidade"><IconeWhatsapp /> Entrar na comunidade</Botao>
+        <div class="em-breve-bloco">
+          <EmBreve />
+          <h3>A agenda do box chega em breve</h3>
+          <p>Em breve, o calendário de eventos, clínicas e aulões do Kyosei vai estar aqui. Enquanto isso, acompanhe as novidades no Instagram.</p>
+          <Botao href={instagramUrl} variante="secundario" evento="instagram">Seguir @{site.instagram}</Botao>
         </div>
       )}
     </div>

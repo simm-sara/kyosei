@@ -25,9 +25,6 @@ export function whatsappUrl(mensagem = "Olá! Vim pelo site do CrossFit Kyosei."
 export const agendarUrl =
   site.links.agendamento || whatsappUrl("Olá! Quero agendar uma aula experimental no CrossFit Kyosei.");
 
-export const comunidadeUrl =
-  site.links.comunidadeWhatsapp || whatsappUrl("Olá! Quero entrar na comunidade do Kyosei no WhatsApp.");
-
 export const instagramUrl = `https://www.instagram.com/${site.instagram}/`;
 
 export const ehLinkExterno = (url: string) => /^https?:\/\//.test(url);
