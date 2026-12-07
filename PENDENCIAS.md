@@ -1,6 +1,6 @@
 # Site CrossFit Kyosei: pendências com o box
 
-Site no ar: https://simm-sara.github.io/kyosei/
+Site no ar: https://crossfitkyosei.com.br/
 
 Pontos que ainda dependem do box. Enquanto não chegam as respostas, o site funciona sem eles: alguns itens foram retirados e outros aparecem como "em breve".
 
