@@ -2,12 +2,11 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// Endereço do site. Hoje: GitHub Pages do repositório (https://simm-sara.github.io/kyosei/).
-// Quando houver domínio próprio (ex.: www.crossfitkyosei.com.br): troque `site` pelo domínio,
-// `base` por "/" e atualize public/robots.txt. Nenhum outro arquivo precisa mudar.
+// Endereço do site: domínio próprio https://crossfitkyosei.com.br (GitHub Pages com custom domain).
+// O arquivo public/CNAME mantém o domínio configurado a cada deploy.
 export default defineConfig({
-  site: "https://simm-sara.github.io",
-  base: "/kyosei",
+  site: "https://crossfitkyosei.com.br",
+  base: "/",
   trailingSlash: "ignore",
   integrations: [sitemap()],
   build: { format: "directory" },
