@@ -19,13 +19,14 @@ import { eventosSeparados } from "../lib/eventos";
 const { proximos } = await eventosSeparados();
 const destaques = proximos.slice(0, 2);
 const r = site.avaliacaoGoogle;
+const menorValor = Math.min(...planos.tabela.linhas.flatMap((l) => l.valores));
 
 // Estrutura da aula: a mesma da página Metodologia.
 const partesAula = [
-  { nome: "Aquecimento", texto: "Mobilidade e movimentos leves para preparar o corpo.", foto: "/fotos/turma-aquecimento.webp", posicao: "50% 55%" },
-  { nome: "Técnica", texto: "O coach explica o treino no quadro, demonstra e corrige o movimento, sem pressa.", foto: "/fotos/coach-quadro.webp", posicao: "50% 42%" },
-  { nome: "Treino do dia", texto: "O WOD, adaptado ao seu nível: carga, repetições e tempo sob medida.", foto: "/fotos/aluna-barra.webp", posicao: "50% 30%" },
-  { nome: "Desaquecimento", texto: "Alongamento, respiração e aquela conversa com a turma.", foto: "/fotos/turma-alongamento.webp", posicao: "50% 40%" },
+  { nome: "Introdução (briefing) e aquecimento geral", texto: "O coach apresenta a proposta do treinamento, seus objetivos e o estímulo esperado, conduzindo um aquecimento que prepara você para as demandas físicas e técnicas da aula.", foto: "/fotos/turma-aquecimento.webp", posicao: "50% 55%" },
+  { nome: "Aquecimento específico", texto: "Ensino e desenvolvimento de habilidades por meio de demonstrações, explicações, progressões pedagógicas e correções, trabalhamos o desenvolvimento da técnica, da eficiência e da qualidade dos movimentos.", foto: "/fotos/coach-quadro.webp", posicao: "50% 42%" },
+  { nome: "Treino do dia (WOD - workout of the day)", texto: "Coloque em prática o que aprendeu e desafie suas capacidades. O treinamento respeita suas individualidades, com ajustes que preservam o estímulo proposto e permitem alcançar uma intensidade adequada ao seu momento.", foto: "/fotos/aluna-barra.webp", posicao: "50% 30%" },
+  { nome: "Volta à calma (cooldown)", texto: "Um momento para desacelerar, relaxar e compartilhar experiências e receber orientações que contribuam para sua evolução contínua.", foto: "/fotos/turma-alongamento.webp", posicao: "50% 40%" },
 ];
 ---
 <Base
@@ -105,9 +106,9 @@ const partesAula = [
       <div class="cabeca-secao">
         <div>
           <p class="olho">Como é a aula</p>
-          <h2>Uma hora, quatro partes.</h2>
+          <h2>60 minutos de aprendizado, desafios e evolução.</h2>
         </div>
-        <p class="cabeca-secao__nota">Cada aula tem coach o tempo todo e uma estrutura que se repete. Assim você sabe o que esperar desde o primeiro dia.</p>
+        <p class="cabeca-secao__nota">Cada aula do Kyosei é planejada de acordo com os objetivos do treinamento do dia. Durante aproximadamente uma hora, você conta com a orientação e o acompanhamento de um coach, em um ambiente coletivo.</p>
       </div>
       <ol class="partes">
         {partesAula.map((p, i) => (
@@ -167,7 +168,7 @@ const partesAula = [
       <ol class="trajeto">
         <li>
           <h3>Agende</h3>
-          <p>Escolha o horário e reserve sua vaga pelo app Tecnofit. Treina pelo Wellhub ou Totalpass? Faça também o check-in no app do seu plano.</p>
+          <p>Escolha o horário e reserve sua vaga pelo app Tecnofit. Treina pelo Wellhub ou Totalpass? Faça a reserva e confirme o check-in direto pelo app do seu plano.</p>
         </li>
         <li>
           <h3>Chegue 10 minutos antes</h3>
@@ -188,14 +189,15 @@ const partesAula = [
     <div class="miolo coaches-home">
       <div class="coaches-home__texto">
         <p class="olho">Coaches</p>
-        <h2>Quem cuida do seu treino.</h2>
-        <p class="chamada" style="margin-top:20px">Lucas Chiba e Stella Maz conduzem as aulas do Kyosei, corrigindo o movimento, ajustando carga e repetições e acompanhando a evolução de cada aluno.</p>
-        <p class="coaches-home__nota">Os dois são certificados CrossFit e acompanham a turma de perto, com técnica e cuidado.</p>
+        <h2>Quem acompanha sua evolução.</h2>
+        <p class="chamada" style="margin-top:20px">Nossa equipe de coaches é certificada pela CrossFit e comprometida com o estudo da metodologia, a capacitação contínua e a excelência no ensino.</p>
+        <p class="coaches-home__nota">Em cada aula, nossos professores ensinam, orientam, corrigem e desafiam você, respeitando suas individualidades e acompanhando de perto seu desenvolvimento.</p>
+        <p class="coaches-home__nota"><strong>Profissionalismo, conhecimento e cuidado genuíno.</strong><br />Esses são os pilares que orientam nossa atuação.</p>
         <a class="link-seta" href={url("/coaches")}>Conheça os coaches</a>
       </div>
       <a class="retrato retrato--1" href={url("/coaches#lucas-chiba")}>
-        <Foto src="/fotos/coach-lucas-chiba.webp" alt="Lucas Chiba, sócio e head coach do CrossFit Kyosei" proporcao="4 / 5" posicao="50% 62%" />
-        <span class="retrato__nome"><strong>Lucas Chiba</strong> Head coach e sócio · CrossFit Level 3</span>
+        <Foto src="/fotos/coach-lucas-chiba.webp" alt="Lucas Chiba, proprietário e head coach do CrossFit Kyosei" proporcao="4 / 5" posicao="50% 62%" />
+        <span class="retrato__nome"><strong>Lucas Chiba</strong> Proprietário e head coach · CrossFit Level 3</span>
       </a>
       <a class="retrato retrato--2" href={url("/coaches#stella-mazotti")}>
         <Foto src="/fotos/coach-stella-mazotti.webp" alt="Stella Maz, coach do CrossFit Kyosei" proporcao="4 / 5" posicao="50% 62%" />
@@ -216,11 +218,11 @@ const partesAula = [
       </div>
       <ul class="lista-planos">
         <li>
-          <a href={whatsappUrl("Olá! Quero conhecer os planos e valores do CrossFit Kyosei.")} target="_blank" rel="noopener" data-evento="plano">
+          <a href={url("/horarios-e-planos#planos")} data-evento="plano">
             <span class="lista-planos__nome">Planos do box</span>
             <span class="lista-planos__estrela" aria-hidden="true">✶</span>
-            <span class="lista-planos__detalhe">Planos para diferentes frequências e objetivos</span>
-            <span class="lista-planos__preco">Valores no WhatsApp</span>
+            <span class="lista-planos__detalhe">2x, 3x na semana ou ilimitado · mensal, trimestral ou anual</span>
+            <span class="lista-planos__preco">A partir de R$ {menorValor}/mês</span>
           </a>
         </li>
         <li>
@@ -251,9 +253,9 @@ const partesAula = [
       <div class="cabeca-secao">
         <div>
           <p class="olho">Comunidade</p>
-          <h2>A turma é o que faz você voltar.</h2>
+          <h2>Um lugar para pertencer, não apenas estar.</h2>
         </div>
-        <p class="cabeca-secao__nota">Treinar no Kyosei é fazer parte de uma turma: gente que se incentiva na aula e se encontra fora dela também.</p>
+        <p class="cabeca-secao__nota">Acreditamos na força do coletivo e no respeito às individualidades. No Kyosei, compartilhamos desafios, celebramos conquistas e construímos relações que vão além do treinamento. Uma comunidade que acolhe, respeita e evolui junto.</p>
       </div>
       <div class="mosaico">
         <Foto class="mosaico__a" src="/fotos/turma-completa.webp" alt="Turma do Kyosei reunida no box, sorrindo para a foto" proporcao="auto" posicao="50% 60%" />

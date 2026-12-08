@@ -1,6 +1,54 @@
 {
-  "_ajuda": "Valores dos planos não aparecem no site: os botões levam para o WhatsApp. Para publicar planos e valores, preencha a lista 'planos' (nome, detalhe, preco) e peça o ajuste da página.",
-  "planos": [],
+  "_ajuda": "Valores dos planos exibidos em Horários e planos (tabela) e na home. Para mudar um valor, edite a tabela abaixo.",
+  "tabela": {
+    "contratos": [
+      "Mensal",
+      "Trimestral",
+      "Anual"
+    ],
+    "linhas": [
+      {
+        "frequencia": "2x na semana",
+        "valores": [
+          330,
+          320,
+          310
+        ]
+      },
+      {
+        "frequencia": "3x na semana",
+        "valores": [
+          350,
+          340,
+          325
+        ]
+      },
+      {
+        "frequencia": "Ilimitado",
+        "valores": [
+          370,
+          350,
+          330
+        ]
+      }
+    ]
+  },
+  "especial": {
+    "nome": "Plano especial",
+    "titulo": "Ilimitado",
+    "valor": 300,
+    "detalhe": "Recorrência mensal com compromisso mínimo de 3 meses, destinado a migrações do TotalPass e Wellhub."
+  },
+  "avulsos": [
+    {
+      "nome": "Drop in",
+      "valor": "R$ 40"
+    },
+    {
+      "nome": "Compre 4 e ganhe 1",
+      "valor": "Válido por 1 mês"
+    }
+  ],
   "parcerias": [
     {
       "nome": "Wellhub",
