@@ -12,7 +12,7 @@ import { agendarUrl, whatsappUrl } from "../lib/site";
 ---
 <Base
   titulo="Horários e planos"
-  descricao="Grade de aulas do CrossFit Kyosei (seg. a sex. das 6h às 19h15, aulões no sábado), planos, valores e parcerias Wellhub e Totalpass no Cambuí, Campinas."
+  descricao="Grade de aulas do CrossFit Kyosei (seg. a sex. das 6h às 20h15, aulões no sábado), planos a partir de R$ 310, drop in e parcerias Wellhub e Totalpass no Cambuí, Campinas."
 >
   <Topo
     olho="Horários e planos"
@@ -30,8 +30,8 @@ import { agendarUrl, whatsappUrl } from "../lib/site";
       <div>
         <p class="olho">Grade da semana</p>
         <h2>Horários das aulas</h2>
-        <p class="chamada" style="margin-top:20px">Cada aula dura cerca de uma hora e tem aquecimento, técnica, treino do dia e desaquecimento.</p>
-        <p>Reserve seu horário pelo app Tecnofit. Ficou com alguma dúvida? <a href={whatsappUrl("Olá! Tenho uma dúvida sobre os horários das aulas.")} target="_blank" rel="noopener" data-evento="whatsapp">Mande uma mensagem no WhatsApp</a>.</p>
+        <p class="chamada" style="margin-top:20px">Cada aula dura cerca de uma hora: briefing e aquecimento geral, aquecimento específico, treino do dia (WOD) e volta à calma.</p>
+        <p>Reserve seu horário pelo app Tecnofit. Se treina pelo Wellhub ou Totalpass, faça a reserva e confirme o check-in pelo app do seu plano. Ficou com alguma dúvida? <a href={whatsappUrl("Olá! Tenho uma dúvida sobre os horários das aulas.")} target="_blank" rel="noopener" data-evento="whatsapp">Mande uma mensagem no WhatsApp</a>.</p>
       </div>
       <GradeAulas />
     </div>
@@ -43,12 +43,40 @@ import { agendarUrl, whatsappUrl } from "../lib/site";
         <div>
           <p class="olho">Planos</p>
           <h2>Planos e valores</h2>
-          <p class="chamada" style="margin-top:16px">Temos planos para diferentes frequências e objetivos. Fale com a gente no WhatsApp para conhecer os valores e escolher o melhor para a sua rotina.</p>
+          <p class="chamada" style="margin-top:16px">Escolha a frequência e o tipo de contrato que combinam com a sua rotina.</p>
         </div>
         <div class="acoes">
-          <Botao href={whatsappUrl("Olá! Quero conhecer os planos e valores do CrossFit Kyosei.")} variante="whatsapp" evento="plano"><IconeWhatsapp /> Consultar planos e valores</Botao>
+          <Botao href={whatsappUrl("Olá! Quero contratar um plano do CrossFit Kyosei.")} variante="whatsapp" evento="plano"><IconeWhatsapp /> Contratar pelo WhatsApp</Botao>
           <Botao href={agendarUrl} evento="agendar">Agendar aula</Botao>
         </div>
+      </div>
+
+      <div class="tabela-planos">
+        <table>
+          <caption class="visualmente-oculto">Valores por mês, conforme a frequência semanal e o tipo de contrato</caption>
+          <thead>
+            <tr><th scope="col">Frequência</th>{planos.tabela.contratos.map((c) => <th scope="col">{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {planos.tabela.linhas.map((l) => (
+              <tr><th scope="row">{l.frequencia}</th>{l.valores.map((v, i) => <td data-rotulo={planos.tabela.contratos[i]}><small>R$</small> {v}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="planos-extras">
+        <article class="plano-especial">
+          <p class="plano-especial__rotulo">{planos.especial.nome}</p>
+          <h3>{planos.especial.titulo} · <span>R$ {planos.especial.valor}</span>/mês</h3>
+          <p>{planos.especial.detalhe}</p>
+        </article>
+        {planos.avulsos.map((a) => (
+          <article class="plano-avulso">
+            <h3>{a.nome}</h3>
+            <p>{a.valor}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -79,7 +107,7 @@ import { agendarUrl, whatsappUrl } from "../lib/site";
           <article class="cartao">
             <h3>{p.nome}</h3>
             <p>{p.detalhe}</p>
-            <p>Faça o check-in pelo app do {p.nome} e reserve sua aula no app Tecnofit.</p>
+            <p>Faça a reserva e confirme o check-in pelo app do {p.nome}. A reserva é feita diretamente por lá: o Tecnofit não fica ativo para reserva de alunos Wellhub e Totalpass.</p>
           </article>
         ))}
       </div>

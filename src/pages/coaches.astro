@@ -4,34 +4,43 @@ import Topo from "../components/Topo.astro";
 import Foto from "../components/Foto.astro";
 import Pendente from "../components/Pendente.astro";
 import FaixaCta from "../components/FaixaCta.astro";
+import { url } from "../lib/site";
 ---
 <Base
   titulo="Coaches"
   descricao="Conheça os coaches do CrossFit Kyosei: Lucas Chiba, head coach CrossFit Level 3, e Stella Maz, coach CrossFit Level 1, que constroem juntos a programação e as aulas do box."
 >
   <Topo
-    olho="Time"
-    titulo="Os coaches"
-    chamada="Lucas e Stella constroem juntos o treino do Kyosei e estão nas aulas acompanhando você de perto, corrigindo o movimento e adaptando o treino ao seu momento."
-  />
+    olho="Nosso time"
+    titulo="Muito além de conduzir uma aula."
+    chamada="Os coaches do Kyosei são profissionais certificados pela CrossFit, comprometidos com a metodologia, a capacitação contínua e a excelência no ensino."
+  >
+    <p class="chamada">Nosso trabalho é ensinar, orientar, corrigir, acompanhar e desafiar cada aluno, respeitando suas individualidades e seu processo de desenvolvimento.</p>
+    <p class="chamada">Valorizamos o conhecimento técnico, o acolhimento, o respeito e a responsabilidade com cada pessoa que confia em nosso trabalho.</p>
+    <p class="valores" aria-label="Nossos valores">Profissionalismo <span aria-hidden="true">•</span> Conhecimento <span aria-hidden="true">•</span> Cuidado genuíno</p>
+  </Topo>
 
   <section class="secao">
     <div class="miolo">
       <article class="coach" id="lucas-chiba">
         <Foto src="/fotos/coach-lucas-chiba.webp" alt="Lucas Chiba, head coach do CrossFit Kyosei" proporcao="4 / 5" posicao="50% 30%" carregar="eager" />
         <div>
-          <span class="selo-nivel">CrossFit Level 3</span>
-          <h2>Lucas Chiba</h2>
-          <p class="coach__papel">Sócio e head coach</p>
-          <p>Lucas é o head coach e um dos sócios do Kyosei. Está nas aulas corrigindo movimento e ajustando o treino de cada aluno, de quem nunca treinou a quem já treina há anos.</p>
-          <p>O CrossFit Level 3 é uma certificação avançada, que exige experiência comprovada como coach e prova específica.</p>
+          <img class="coach__selo" src={url("/selos/crossfit-cf-l3.png")} alt="Certificação CrossFit Level 3 (CF-L3)" width="348" height="380" loading="lazy" />
+          <h2>Lucas Chiba Chao</h2>
+          <p class="coach__papel">Proprietário e Head Coach | CrossFit Level 3 (CCFT)</p>
+          <p>Fundador, proprietário e head coach do CrossFit Kyosei, Lucas (Chiba) é responsável pela programação dos treinamentos, pelo desenvolvimento da equipe de coaches e pelo padrão de qualidade das aulas. Está presente diariamente no box, ensinando, acompanhando e contribuindo diretamente para a evolução dos alunos.</p>
+          <p>Cursou o bacharelado em Educação Física e Esporte na Universidade de São Paulo (USP) e possui a certificação CrossFit Level 3, além de diversas certificações complementares nas áreas de coaching, treinamento e condução de aulas em grupo.</p>
+          <p>Foi atleta amador de levantamento de peso olímpico pelo Clube Palmeiras, sob orientação do treinador Kleber Gonzaga, e pelo Clube Paineiras do Morumby, sob orientação do treinador Edmilson Dantas.</p>
+          <p>Iniciou sua trajetória como coach de CrossFit na CrossFit Saurus, unidade Pompeia, onde também atuou como gestor.</p>
+          <p>Acredita no CrossFit como ferramenta de transformação humana e tem como princípios profissionais o conhecimento, a excelência no ensino, o desenvolvimento contínuo e o cuidado genuíno com as pessoas.</p>
+          <p>Fora do piso preto, é casado com a Iris e pai do Davi e da Liz, Lucas gosta de aproveitar seu tempo livre com a família, jogar videogame, ler, cozinhar e cuidar do seu aquário marinho.</p>
         </div>
       </article>
 
       <article class="coach" id="stella-mazotti">
         <Foto src="/fotos/coach-stella-mazotti.webp" alt="Stella Maz, coach do CrossFit Kyosei" proporcao="4 / 5" posicao="50% 30%" />
         <div>
-          <span class="selo-nivel">CrossFit Level 1</span>
+          <img class="coach__selo" src={url("/selos/crossfit-cf-l1.png")} alt="Certificado CrossFit Level 1 (CF-L1)" width="367" height="400" loading="lazy" />
           <h2>Stella Maz</h2>
           <p class="coach__papel">Coach</p>
           <p>Stella está nas aulas do Kyosei todas as semanas, com muita técnica, qualidade e cuidado em cada movimento.</p>
@@ -45,23 +54,27 @@ import FaixaCta from "../components/FaixaCta.astro";
     <div class="miolo">
       <div class="cabeca-secao">
         <div>
-          <p class="olho">Como a gente trabalha</p>
-          <h2>Um método, dois olhares</h2>
+          <p class="olho">Como trabalhamos</p>
+          <h2>Uma metodologia, um propósito, uma equipe.</h2>
         </div>
-        <p class="cabeca-secao__nota">A programação e as aulas do Kyosei são construídas em conjunto pelos dois coaches. É daí que vem o padrão técnico de cada treino.</p>
+        <p class="cabeca-secao__nota">Cada aula do Kyosei é resultado de um trabalho que envolve estudo, programação, planejamento e alinhamento entre os professores. Existe uma intenção por trás de cada treino e um cuidado especial com a maneira como ele é ensinado e conduzido.</p>
       </div>
-      <div class="grade grade--3">
+      <div class="grade grade--2">
         <article class="cartao">
-          <h3>Programação construída a quatro mãos</h3>
-          <p>Cada ciclo de treino é pensado e ajustado pelos dois, somando formações, experiências e pontos de vista.</p>
+          <h3>Programação com propósito</h3>
+          <p>A programação é desenvolvida pelo nosso head coach, seguindo os princípios e fundamentos da metodologia CrossFit, considerando as observações e os feedbacks da equipe sobre o desenvolvimento dos alunos.</p>
         </article>
         <article class="cartao">
-          <h3>O mesmo padrão em todo horário</h3>
-          <p>Seja qual for a aula, o critério técnico, a progressão e o cuidado com cada aluno são os mesmos.</p>
+          <h3>Planejamento de aula em equipe</h3>
+          <p>Nossos coaches elaboram juntos os planos de aula, definindo estratégias de aquecimento, progressões de ensino, possibilidades de escalonamento, gestão do tempo e condução do treinamento.</p>
         </article>
         <article class="cartao">
-          <h3>Acompanhamento de perto</h3>
-          <p>Os coaches corrigem o movimento e adaptam carga, repetições e variações ao seu momento, em todas as aulas.</p>
+          <h3>O mesmo padrão em todos os horários</h3>
+          <p>Independentemente do horário ou do professor, nossas aulas seguem os mesmos princípios metodológicos, critérios técnicos e padrões de qualidade, profissionalismo e cuidado.</p>
+        </article>
+        <article class="cartao">
+          <h3>Ensino e acompanhamento individualizado</h3>
+          <p>Mesmo em aulas coletivas, respeitamos as individualidades. Nossos coaches observam, ensinam, corrigem, orientam e desafiam cada aluno, buscando preservar o estímulo do treinamento e promover seu desenvolvimento contínuo.</p>
         </article>
       </div>
     </div>

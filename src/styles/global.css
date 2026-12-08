@@ -509,6 +509,7 @@ mark.pendente {
 /* ---------- Coaches ---------- */
 .coach { display: grid; grid-template-columns: minmax(0, 0.8fr) 1fr; gap: clamp(20px, 4vw, 48px); align-items: start; }
 @media (max-width: 720px) { .coach { grid-template-columns: 1fr; } }
+.coach__selo { display: block; width: 88px; height: auto; margin-bottom: 14px; }
 .coach + .coach { margin-top: clamp(48px, 7vw, 88px); }
 .coach__papel { font-weight: 700; color: var(--vermelho); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.82rem; margin: 10px 0 18px; }
 .selo-nivel {
@@ -602,13 +603,21 @@ mark.pendente {
 /* Estrutura da aula: grade 2x2 de cartões com foto (a foto aparece inteira, sem corte forte) */
 .partes { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px, 2vw, 24px); }
 @media (max-width: 680px) { .partes { grid-template-columns: 1fr; } }
-.parte { position: relative; border-radius: var(--raio-foto); overflow: hidden; isolation: isolate; color: #fff; background: var(--tinta); }
-.parte__foto.foto { border-radius: 0; transition: transform 0.6s ease; }
+.parte { position: relative; display: grid; border-radius: var(--raio-foto); overflow: hidden; isolation: isolate; color: #fff; background: var(--tinta); }
+/* Foto e texto na mesma célula: se o texto for mais alto que a foto, o cartão cresce e a foto cobre a altura toda. */
+.parte > .parte__foto, .parte > .parte__texto { grid-area: 1 / 1; }
+.parte__foto.foto { border-radius: 0; width: 100%; height: 100%; min-height: 100%; object-fit: cover; transition: transform 0.6s ease; }
 .parte:hover .parte__foto { transform: scale(1.04); }
-.parte::after { content: ""; position: absolute; inset: 40% 0 0; z-index: 0; background: linear-gradient(to top, rgb(27 24 25 / 0.88), rgb(27 24 25 / 0)); pointer-events: none; }
-.parte__texto { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: clamp(18px, 2.6vw, 28px); }
+.parte::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(to top, rgb(27 24 25 / 0.92) 0%, rgb(27 24 25 / 0.78) 45%, rgb(27 24 25 / 0.1) 85%); pointer-events: none; }
+.parte__texto { position: relative; z-index: 1; align-self: end; padding: clamp(18px, 2.6vw, 28px); }
+@media (max-width: 680px) {
+  /* No celular a foto fica em cima e o texto embaixo, para os textos longos não cobrirem a foto inteira. */
+  .parte > .parte__texto { grid-area: 2 / 1; }
+  .parte__foto.foto { height: auto; }
+  .parte::after { display: none; }
+}
 .parte__num { display: block; font-weight: 800; font-stretch: 125%; color: #ff8a8e; font-size: 0.9rem; margin-bottom: 4px; }
-.parte h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); text-transform: uppercase; font-stretch: 118%; margin-bottom: 6px; }
+.parte h3 { font-size: clamp(1.25rem, 2.1vw, 1.65rem); text-transform: uppercase; font-stretch: 118%; margin-bottom: 6px; }
 .parte p { margin: 0; max-width: 40ch; color: rgb(255 255 255 / 0.86); font-size: 0.98rem; }
 
 /* Trajeto: três passos ligados por uma linha */
@@ -888,3 +897,33 @@ mark.pendente {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Texto só para leitores de tela */
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Tabela de planos (Horários e planos) */
+.tabela-planos { margin-top: clamp(28px, 4vw, 44px); border-radius: var(--raio-foto); overflow: hidden; border: 2px solid var(--vermelho); background: var(--papel); }
+.tabela-planos table { width: 100%; border-collapse: collapse; text-align: center; }
+.tabela-planos thead th { background: var(--vermelho); color: #fff; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; font-weight: 800; padding: 16px 12px; }
+.tabela-planos tbody th { font-weight: 700; color: var(--vermelho); padding: 18px 12px; text-align: left; padding-left: clamp(14px, 3vw, 32px); }
+.tabela-planos td { font-weight: 800; font-stretch: 112%; font-size: clamp(1.3rem, 2.6vw, 2rem); padding: 18px 12px; }
+.tabela-planos td small { font-size: 0.55em; font-weight: 700; }
+.tabela-planos tbody tr + tr > * { border-top: 1px solid rgb(160 30 40 / 0.25); }
+.tabela-planos tbody td { border-left: 1px solid rgb(160 30 40 / 0.25); }
+@media (max-width: 600px) {
+  .tabela-planos thead th { font-size: 0.72rem; padding: 12px 6px; letter-spacing: 0.02em; }
+  .tabela-planos tbody th { font-size: 0.85rem; padding: 14px 8px; }
+  .tabela-planos td { padding: 14px 4px; }
+}
+.planos-extras { margin-top: clamp(16px, 2.4vw, 24px); display: grid; gap: clamp(14px, 2vw, 20px); grid-template-columns: 2fr 1fr 1fr; }
+@media (max-width: 860px) { .planos-extras { grid-template-columns: 1fr 1fr; } .plano-especial { grid-column: 1 / -1; } }
+.plano-especial, .plano-avulso { border-radius: var(--raio-foto); padding: clamp(18px, 2.6vw, 28px); background: var(--vermelho); color: #fff; }
+.plano-avulso { background: var(--tinta); }
+.plano-especial h3, .plano-avulso h3 { margin: 0 0 6px; text-transform: uppercase; font-stretch: 112%; }
+.plano-especial h3 span { color: #ffd9a0; }
+.plano-especial p, .plano-avulso p { margin: 0; color: rgb(255 255 255 / 0.86); }
+.plano-especial__rotulo { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px !important; }
+
+/* Valores do time (Coaches) */
+.topo .valores { margin-top: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; color: #ff8a8e; }
+.topo .valores span { margin: 0 8px; }
