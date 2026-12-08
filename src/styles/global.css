@@ -647,6 +647,10 @@ mark.pendente {
 .retrato:hover { color: #fff; }
 .retrato:hover .foto { transform: translateY(-6px); }
 .retrato--2 { margin-top: clamp(40px, 8vw, 120px); }
+/* Selo de certificação CrossFit no canto da foto */
+.retrato__selo { position: absolute; top: 14px; right: 14px; width: clamp(52px, 5.5vw, 72px); height: auto; filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.35)); transition: transform 0.4s ease; }
+.retrato:hover .retrato__selo { transform: translateY(-6px); }
+@media (max-width: 600px) { .retrato__selo { top: 8px; right: 8px; width: 44px; } }
 .retrato__nome {
   position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 12px 16px; border-radius: 14px;
   background: rgb(27 24 25 / 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
