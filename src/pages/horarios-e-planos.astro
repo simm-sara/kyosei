@@ -66,11 +66,6 @@ import { agendarUrl, whatsappUrl } from "../lib/site";
       </div>
 
       <div class="planos-extras">
-        <article class="plano-especial">
-          <p class="plano-especial__rotulo">{planos.especial.nome}</p>
-          <h3>{planos.especial.titulo} · <span>R$ {planos.especial.valor}</span>/mês</h3>
-          <p>{planos.especial.detalhe}</p>
-        </article>
         {planos.avulsos.map((a) => (
           <article class="plano-avulso">
             <h3>{a.nome}</h3>

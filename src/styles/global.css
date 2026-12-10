@@ -919,14 +919,11 @@ mark.pendente {
   .tabela-planos tbody th { font-size: 0.85rem; padding: 14px 8px; }
   .tabela-planos td { padding: 14px 4px; }
 }
-.planos-extras { margin-top: clamp(16px, 2.4vw, 24px); display: grid; gap: clamp(14px, 2vw, 20px); grid-template-columns: 2fr 1fr 1fr; }
-@media (max-width: 860px) { .planos-extras { grid-template-columns: 1fr 1fr; } .plano-especial { grid-column: 1 / -1; } }
-.plano-especial, .plano-avulso { border-radius: var(--raio-foto); padding: clamp(18px, 2.6vw, 28px); background: var(--vermelho); color: #fff; }
+.planos-extras { margin-top: clamp(16px, 2.4vw, 24px); display: grid; gap: clamp(14px, 2vw, 20px); grid-template-columns: 1fr 1fr; }
+.plano-avulso { border-radius: var(--raio-foto); padding: clamp(18px, 2.6vw, 28px); background: var(--vermelho); color: #fff; }
 .plano-avulso { background: var(--tinta); }
-.plano-especial h3, .plano-avulso h3 { margin: 0 0 6px; text-transform: uppercase; font-stretch: 112%; }
-.plano-especial h3 span { color: #ffd9a0; }
-.plano-especial p, .plano-avulso p { margin: 0; color: rgb(255 255 255 / 0.86); }
-.plano-especial__rotulo { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px !important; }
+.plano-avulso h3 { margin: 0 0 6px; text-transform: uppercase; font-stretch: 112%; }
+.plano-avulso p { margin: 0; color: rgb(255 255 255 / 0.86); }
 
 /* Valores do time (Coaches) */
 .topo .valores { margin-top: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; color: #ff8a8e; }
