@@ -33,12 +33,6 @@
       }
     ]
   },
-  "especial": {
-    "nome": "Plano especial",
-    "titulo": "Ilimitado",
-    "valor": 300,
-    "detalhe": "Recorrência mensal com compromisso mínimo de 3 meses, destinado a migrações do TotalPass e Wellhub."
-  },
   "avulsos": [
     {
       "nome": "Drop in",

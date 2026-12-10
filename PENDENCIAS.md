@@ -54,16 +54,16 @@ Para cada parceiro, enviar:
 - Fotos do box, inclusive as com crianças (liberadas)
 - Textos de "Para quem é" e do hero revisados pelo Chiba
 - Comunidade do WhatsApp sem link público (o convite é enviado aos alunos)
-- Planos e valores publicados (tabela 2x/3x/ilimitado × mensal/trimestral/anual, plano especial de R$ 300 para migrações TotalPass e Wellhub, drop in de R$ 40 e "compre 4 e ganhe 1"). Quem avisa quando os valores mudarem: a confirmar com o box
+- Planos e valores publicados (tabela 2x/3x/ilimitado × mensal/trimestral/anual, drop in de R$ 40 e "compre 4 e ganhe 1"). Quem avisa quando os valores mudarem: a confirmar com o box
 - Wellhub e Totalpass: reserva e check-in pelo app do próprio plano (o Tecnofit não fica ativo para alunos Pass)
 - Textos de "Como funciona sua primeira aula", "O que esperar" e "Nosso time" revisados pelo box
 - Papel da Iris (proprietária e responsável pelo relacionamento com os alunos) e Paulo Marco Chao (sócio investidor) no time da página Sobre
-- Bio completa do Lucas Chiba e selos de certificação CrossFit (CF-L3 do Lucas, CF-L1 da Stella) na página Coaches
+- Bio completa do Lucas Chiba, bio da Stella (dez/2026) e selos de certificação CrossFit (CF-L3 do Lucas, CF-L1 da Stella) na página Coaches
 - Significado do nome Kyosei (共生, coexistência e convivência harmoniosa) e história do box na página Sobre
 - Textos de "Como é a aula", "Comunidade", "Coaches" e "Como trabalhamos" revisados pelo box
 - Boas práticas, FAQ, primeira aula e metodologia revisados e mantidos
 
 ## Dados técnicos (para quem mantém o site)
 - Modo rascunho desligado em `src/data/site.json` (`"rascunho": false`)
-- Planos e valores: `src/data/planos.json` (tabela, plano especial e avulsos) · Parcerias: `src/data/beneficios.json` (`"emBreve": true` mostra a faixa) · Peças: `src/data/armario.json` · Eventos: `src/content/eventos/`
+- Planos e valores: `src/data/planos.json` (tabela e avulsos; o plano especial de R$ 300 foi retirado em dez/2026) · Parcerias: `src/data/beneficios.json` (`"emBreve": true` mostra a faixa) · Peças: `src/data/armario.json` · Eventos: `src/content/eventos/`
 - Fotos: `public/fotos/` (lista em `public/fotos/LEIA-ME.md`)
