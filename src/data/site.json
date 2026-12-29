@@ -50,8 +50,9 @@
   ],
   "_funcionamento": "Confirmado pelo box: segunda a sexta das 6h às 20h15 (horário das aulas) e sábado até 12h (começa com o aulão das 9h).",
   "analytics": {
+    "gtmId": "GTM-KF533756",
     "clarityId": "",
     "ga4Id": "",
-    "_analytics": "Preencha os IDs do Microsoft Clarity e do Google Analytics 4. Os scripts só carregam depois que a pessoa aceita os cookies."
+    "_analytics": "gtmId é o contêiner do Google Tag Manager. Se o Google Analytics 4 estiver configurado dentro dele, deixe ga4Id vazio, para não contar cada visita duas vezes. Os scripts só carregam depois que a pessoa aceita os cookies."
   }
 }

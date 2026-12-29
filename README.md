@@ -18,7 +18,7 @@ npm run build    # gera o site final em dist/
 | Grade de aulas | `src/data/horarios.json` |
 | Planos e valores | `src/data/planos.json` (`preco: null` mostra "Consulte") |
 | Peças do Armário | `src/data/armario.json` + fotos em `public/fotos/armario/` |
-| Contato, links, horário de funcionamento, IDs do Analytics/Clarity | `src/data/site.json` |
+| Contato, links, horário de funcionamento, IDs do Tag Manager/Analytics/Clarity | `src/data/site.json` |
 
 Depois de editar, publique de novo. Dá para editar direto no GitHub (botão de lápis no arquivo). Se a hospedagem estiver ligada ao repositório, o site é publicado sozinho.
 
@@ -39,7 +39,9 @@ Ficam em `public/fotos/` (WebP, até 1400 px de largura). Todas são do box. Par
 
 ## Analytics (LGPD)
 
-Microsoft Clarity (mapa de calor e gravações) e Google Analytics 4 só carregam **depois** que a pessoa aceita no aviso de cookies. Coloque os IDs em `site.json > analytics`. Cliques em links com `data-evento` viram eventos de conversão (`clique_agendar`, `clique_whatsapp`, `clique_precos`, `clique_eventos`, `clique_comunidade`, `clique_plano` etc.).
+Google Tag Manager, Microsoft Clarity (mapa de calor e gravações) e Google Analytics 4 só carregam **depois** que a pessoa aceita no aviso de cookies. Coloque os IDs em `site.json > analytics`. Cliques em links com `data-evento` viram eventos de conversão (`clique_agendar`, `clique_whatsapp`, `clique_precos`, `clique_eventos`, `clique_comunidade`, `clique_plano` etc.).
+
+Com o Tag Manager (`gtmId`), configure o Google Analytics dentro do contêiner e deixe `ga4Id` vazio, para não contar cada visita duas vezes. Os cliques chegam ao `dataLayer` com os mesmos nomes; no Tag Manager, use um acionador de **Evento personalizado**.
 
 ## Publicação
 
