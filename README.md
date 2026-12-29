@@ -41,7 +41,7 @@ Ficam em `public/fotos/` (WebP, até 1400 px de largura). Todas são do box. Par
 
 Google Tag Manager, Microsoft Clarity (mapa de calor e gravações) e Google Analytics 4 só carregam **depois** que a pessoa aceita no aviso de cookies. Coloque os IDs em `site.json > analytics`. Cliques em links com `data-evento` viram eventos de conversão (`clique_agendar`, `clique_whatsapp`, `clique_precos`, `clique_eventos`, `clique_comunidade`, `clique_plano` etc.).
 
-Com o Tag Manager (`gtmId`), configure o Google Analytics dentro do contêiner e deixe `ga4Id` vazio, para não contar cada visita duas vezes. Os cliques chegam ao `dataLayer` com os mesmos nomes; no Tag Manager, use um acionador de **Evento personalizado**.
+O contêiner do Tag Manager (`gtmId`) já tem o Google Analytics (`G-KFFGZL5F9N`) ligado e recebe as visitas e os cliques. Deixe `ga4Id` vazio e não crie outra tag do Google para o mesmo ID, para não contar cada visita duas vezes.
 
 ## Publicação
 

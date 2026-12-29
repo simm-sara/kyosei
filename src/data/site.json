@@ -53,6 +53,6 @@
     "gtmId": "GTM-KF533756",
     "clarityId": "",
     "ga4Id": "",
-    "_analytics": "gtmId é o contêiner do Google Tag Manager. Se o Google Analytics 4 estiver configurado dentro dele, deixe ga4Id vazio, para não contar cada visita duas vezes. Os scripts só carregam depois que a pessoa aceita os cookies."
+    "_analytics": "gtmId é o contêiner do Google Tag Manager. O Google Analytics 4 já está ligado dentro dele; deixe ga4Id vazio, para não contar cada visita duas vezes. Os scripts só carregam depois que a pessoa aceita os cookies."
   }
 }

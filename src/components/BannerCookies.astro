@@ -29,6 +29,8 @@ const { gtmId, clarityId, ga4Id } = site.analytics;
       if (gtmId) {
         // Snippet padrão do Tag Manager. Sem o <noscript>, que carregaria antes do aceite.
         window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); }; // leva os cliques ao Analytics ligado no contêiner
+        gtag("js", new Date());
         dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
         var g = document.createElement("script");
         g.async = true; g.src = "https://www.googletagmanager.com/gtm.js?id=" + gtmId;
@@ -56,7 +58,6 @@ const { gtmId, clarityId, ga4Id } = site.analytics;
       var alvo = e.target.closest && e.target.closest("[data-evento]");
       if (!alvo) return;
       var nome = "clique_" + alvo.getAttribute("data-evento");
-      if (gtmId && window.__kyoseiAnalytics) dataLayer.push({ event: nome, link_url: alvo.href, pagina: location.pathname });
       if (window.gtag) gtag("event", nome, { link_url: alvo.href, pagina: location.pathname });
       if (window.clarity) clarity("event", nome);
     });
