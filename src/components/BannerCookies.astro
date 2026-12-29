@@ -1,8 +1,8 @@
 ---
-// Consentimento (LGPD). Clarity e GA4 só carregam depois de "Aceitar".
+// Consentimento (LGPD). Tag Manager, Clarity e GA4 só carregam depois de "Aceitar".
 // A escolha fica no localStorage do navegador da pessoa ("kyosei-consentimento").
 import { site, url } from "../lib/site";
-const { clarityId, ga4Id } = site.analytics;
+const { gtmId, clarityId, ga4Id } = site.analytics;
 ---
 <div class="cookies" role="dialog" aria-live="polite" aria-label="Cookies" hidden data-cookies>
   <p>
@@ -16,7 +16,7 @@ const { clarityId, ga4Id } = site.analytics;
   </div>
 </div>
 
-<script is:inline define:vars={{ clarityId, ga4Id }}>
+<script is:inline define:vars={{ gtmId, clarityId, ga4Id }}>
   (function () {
     var CHAVE = "kyosei-consentimento";
     var banner = document.querySelector("[data-cookies]");
@@ -26,6 +26,16 @@ const { clarityId, ga4Id } = site.analytics;
     function carregar() {
       if (window.__kyoseiAnalytics) return;
       window.__kyoseiAnalytics = true;
+      if (gtmId) {
+        // Snippet padrão do Tag Manager. Sem o <noscript>, que carregaria antes do aceite.
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); }; // leva os cliques ao Analytics ligado no contêiner
+        gtag("js", new Date());
+        dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var g = document.createElement("script");
+        g.async = true; g.src = "https://www.googletagmanager.com/gtm.js?id=" + gtmId;
+        document.head.appendChild(g);
+      }
       if (ga4Id) {
         var s = document.createElement("script");
         s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ga4Id;
